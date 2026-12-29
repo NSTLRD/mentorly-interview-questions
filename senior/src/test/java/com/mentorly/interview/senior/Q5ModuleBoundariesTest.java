@@ -14,7 +14,8 @@ class Q5ModuleBoundariesTest {
 
     private static final ArchRule MODULES_USE_THE_FRONT_DOOR = noClasses()
             .that().resideOutsideOfPackage("..modules.transfers..")
-            .should().dependOnClassesThat().resideInAPackage("..modules.transfers.internal..");
+            .should().dependOnClassesThat()
+            .resideInAPackage("..modules.transfers.internal..");
 
     @Test
     void noModuleUsesTheInternalsOfAnother() {
